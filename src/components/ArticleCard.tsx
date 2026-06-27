@@ -1,6 +1,4 @@
-// src/components/ArticleCard.tsx
-import React from 'react';
-import { Article } from '../mockData';
+import type { Article } from '../mockData';
 
 interface ArticleCardProps {
   article: Article;

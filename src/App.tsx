@@ -1,5 +1,4 @@
-// src/App.tsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Hero from './components/Hero';
 import ArticleGrid from './components/ArticleGrid';
 import Sidebar from './components/Sidebar';

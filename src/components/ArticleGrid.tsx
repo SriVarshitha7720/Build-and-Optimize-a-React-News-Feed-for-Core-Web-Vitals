@@ -1,5 +1,3 @@
-// src/components/ArticleGrid.tsx
-import React from 'react';
 import _ from 'lodash'; // Anti-Pattern: Importing the entire lodash library
 import { articles } from '../mockData';
 import ArticleCard from './ArticleCard';
