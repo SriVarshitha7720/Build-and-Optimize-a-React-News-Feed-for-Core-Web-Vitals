@@ -42,14 +42,22 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 3. Anti-Pattern: Long-running synchronous task blocking the main thread (TTI/TBT Killer)
+  // Fix 4: Defer the long task so it doesn't block the initial render/paint
   useEffect(() => {
-    console.log('Simulating heavy analytics initialization...');
-    const start = performance.now();
-    while (performance.now() - start < 600) {
-      // This is a "spin lock" that freezes the UI
+    const initAnalytics = () => {
+      console.log('Simulating heavy analytics initialization...');
+      const start = performance.now();
+      while (performance.now() - start < 600) {
+        // Spin lock simulating heavy work
+      }
+      console.log('Analytics initialized.');
+    };
+
+    if ('scheduler' in window && 'postTask' in (window.scheduler as any)) {
+      (window.scheduler as any).postTask(initAnalytics, { priority: 'background' });
+    } else {
+      setTimeout(initAnalytics, 0);
     }
-    console.log('Analytics initialized.');
   }, []);
 
   return (
