@@ -7,8 +7,8 @@ interface ArticleCardProps {
 const ArticleCard = ({ article }: ArticleCardProps) => {
   return (
     <article className="article-card">
-      {/* Anti-Pattern: Thumbnail lacks width/height attributes, causing CLS */}
-      <img src={article.thumbnailUrl} alt={article.title} />
+      {/* Fix 3: Added width and height attributes to prevent CLS */}
+      <img src={article.thumbnailUrl} alt={article.title} width={300} height={200} />
       
       <div className="card-body">
         <span className="card-date">
@@ -22,11 +22,13 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
         <p className="card-excerpt">{article.excerpt}</p>
         
         <div className="author-row">
-          {/* Anti-Pattern: Avatar lacks width/height attributes, causing CLS */}
+          {/* Fix 3: Added width and height attributes to prevent CLS */}
           <img 
             className="author-avatar" 
             src={article.author.avatarUrl} 
             alt={article.author.name} 
+            width={40}
+            height={40}
           />
           <span className="author-name">{article.author.name}</span>
         </div>

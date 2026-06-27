@@ -54,8 +54,10 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* Anti-Pattern: Late-loaded ad banner is injected dynamically without reserved space, causing CLS */}
-      {showBanner && <AdBanner />}
+      {/* Fix 3: Reserve space for the dynamic banner (90px height + 24px margin-bottom) to prevent CLS */}
+      <div style={{ minHeight: 114 }}>
+        {showBanner && <AdBanner />}
+      </div>
 
       <header>
         <h1>Aegis News Feed</h1>
