@@ -1,10 +1,11 @@
-import _ from 'lodash'; // Anti-Pattern: Importing the entire lodash library
 import { articles } from '../mockData';
 import ArticleCard from './ArticleCard';
 
 const ArticleGrid = () => {
-  // Using lodash's orderBy for a simple sort operation
-  const sortedArticles = _.orderBy(articles, ['date'], ['desc']);
+  // Fix 5: Use native array sort to eliminate lodash dependency and reduce bundle size
+  const sortedArticles = [...articles].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
 
   return (
     <div className="article-grid">
