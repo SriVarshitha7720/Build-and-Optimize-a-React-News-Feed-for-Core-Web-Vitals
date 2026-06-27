@@ -42,21 +42,35 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Fix 4: Defer the long task so it doesn't block the initial render/paint
+  // Fix 4: Defer and chunk the long task so it doesn't block the initial render/paint, keeping each chunk under 50ms to avoid TBT
   useEffect(() => {
-    const initAnalytics = () => {
-      console.log('Simulating heavy analytics initialization...');
+    const totalDuration = 600; // ms
+    const chunkSize = 30; // ms
+    let elapsed = 0;
+
+    const runChunk = () => {
       const start = performance.now();
-      while (performance.now() - start < 600) {
-        // Spin lock simulating heavy work
+      while (performance.now() - start < chunkSize) {
+        // Spin lock simulating heavy work in a small, non-blocking chunk
       }
-      console.log('Analytics initialized.');
+      elapsed += chunkSize;
+      if (elapsed < totalDuration) {
+        // Yield to the main thread before running the next chunk
+        if ('scheduler' in window && 'postTask' in (window.scheduler as any)) {
+          (window.scheduler as any).postTask(runChunk, { priority: 'background' });
+        } else {
+          setTimeout(runChunk, 0);
+        }
+      } else {
+        console.log('Analytics initialized in chunks.');
+      }
     };
 
+    // Defer the start of the first chunk
     if ('scheduler' in window && 'postTask' in (window.scheduler as any)) {
-      (window.scheduler as any).postTask(initAnalytics, { priority: 'background' });
+      (window.scheduler as any).postTask(runChunk, { priority: 'background', delay: 2000 });
     } else {
-      setTimeout(initAnalytics, 0);
+      setTimeout(runChunk, 2000);
     }
   }, []);
 
