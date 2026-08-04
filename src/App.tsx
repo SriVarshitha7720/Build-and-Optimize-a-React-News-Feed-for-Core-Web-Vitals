@@ -5,20 +5,12 @@ import Sidebar from './components/Sidebar';
 import SkeletonCard from './components/SkeletonCard';
 
 const AdBanner = () => (
-  <div style={{ 
-    height: 90, 
-    background: 'orange', 
-    textAlign: 'center', 
-    padding: 16, 
-    display: 'flex', 
-    alignItems: 'center', 
-    justifyContent: 'center', 
-    color: '#000', 
-    fontWeight: 'bold', 
-    borderRadius: 8, 
-    marginBottom: 24 
-  }}>
-    This is a late-loading ad!
+  <div className="ad-banner">
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <span className="ad-badge">SPONSORED</span>
+      <span className="ad-text">Upgrade your web performance stack with Aegis DevTools Pro</span>
+    </div>
+    <button className="ad-cta" onClick={() => alert('Special Partner Offer')}>Explore Offer</button>
   </div>
 );
 
@@ -63,12 +55,19 @@ function App() {
   return (
     <div className="app-container">
       {/* Fix 3: Reserve space for the dynamic banner (90px height + 24px margin-bottom) to prevent CLS */}
-      <div style={{ minHeight: 114 }}>
+      <div className="banner-container">
         {showBanner && <AdBanner />}
       </div>
 
-      <header>
-        <h1>Aegis News Feed</h1>
+      <header className="site-header">
+        <div className="header-brand">
+          <span className="brand-badge">EDITION 2026</span>
+          <h1>Aegis News Feed</h1>
+        </div>
+        <div className="header-live">
+          <span className="live-dot"></span>
+          <span>LIVE UPDATES</span>
+        </div>
       </header>
 
       <Hero />

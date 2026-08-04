@@ -7,17 +7,23 @@ interface ArticleCardProps {
 const ArticleCard = ({ article }: ArticleCardProps) => {
   return (
     <article className="article-card">
-      {/* Fix 3: Added width and height attributes to prevent CLS */}
-      <img src={article.thumbnailUrl} alt={article.title} width={300} height={200} />
+      <div className="card-image-wrapper">
+        {/* Fix 3: Added width and height attributes to prevent CLS */}
+        <img className="thumbnail" src={article.thumbnailUrl} alt={article.title} width={300} height={200} />
+      </div>
       
       <div className="card-body">
-        <span className="card-date">
-          {new Date(article.date).toLocaleDateString('en-US', {
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric',
-          })}
-        </span>
+        <div className="card-meta">
+          <span className="card-category">NEWS</span>
+          <span className="card-date">
+            {new Date(article.date).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })}
+          </span>
+        </div>
+
         <h3 className="card-title">{article.title}</h3>
         <p className="card-excerpt">{article.excerpt}</p>
         
@@ -30,7 +36,10 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
             width={40}
             height={40}
           />
-          <span className="author-name">{article.author.name}</span>
+          <div className="author-info">
+            <span className="author-name">{article.author.name}</span>
+            <span className="author-role">Staff Writer</span>
+          </div>
         </div>
       </div>
     </article>
